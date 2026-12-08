@@ -14,11 +14,11 @@ export async function POST(req:Request){
  try{filename=decodeURIComponent(req.headers.get('X-Resume-Filename')||'').replace(/[\x00-\x1f\x7f/\\]/g,'_').trim();}catch{return json({error:'Invalid filename.'},400);}
  if(!filename||filename.length>180)return json({error:'Use a filename of 1–180 characters.'},400);
  const length=Number(req.headers.get('content-length')||0);
- if(length>MAX_RESUME_BYTES)return json({error:'Resume must be 10 MB or smaller.'},413);
+ if(length>MAX_RESUME_BYTES)return json({error:'Resume must be 3 MB or smaller.'},413);
  if(!req.body)return json({error:'Choose a resume file.'},400);
  const reader=req.body.getReader(),chunks:Uint8Array[]=[];let size=0;
  try{
- while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_RESUME_BYTES){await reader.cancel();return json({error:'Resume must be 10 MB or smaller.'},413);}chunks.push(value);}
+ while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_RESUME_BYTES){await reader.cancel();return json({error:'Resume must be 3 MB or smaller.'},413);}chunks.push(value);}
  const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}
  const mime=validateResume(filename,bytes),packed=await compressResume(bytes.buffer);
  const old=await env.DB!.prepare('SELECT object_key FROM resumes WHERE candidate_id=?').bind(id).first<{object_key:string}>();

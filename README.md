@@ -10,7 +10,7 @@ A private HR and recruitment portal built with React, Vinext, Cloudflare Workers
 4. Link a candidate to one or more JDs from Applications or the candidate/JD detail screen. Every link has a separate stage, interview, follow-up and notes. Duplicate candidate/JD pairs are prevented by a database constraint.
 5. Manage employee details independently. Use statuses to archive inactive or closed records.
 
-IDs use type prefixes and full UUIDs. The detail screen displays the complete immutable ID; lists show an abbreviated version. CSV exports include full IDs and all stored fields. Resume attachments support PDF, DOC and DOCX up to 10 MB. Payroll, attendance and leave workflows are outside this version.
+IDs use type prefixes and full UUIDs. The detail screen displays the complete immutable ID; lists show an abbreviated version. CSV exports include full IDs and all stored fields. Resume attachments support PDF, DOC and DOCX up to 3 MB. Payroll, attendance and leave workflows are outside this version.
 
 ## Access and storage
 

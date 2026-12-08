@@ -13,7 +13,7 @@ assert.equal((await fetch(url,{headers})).status,404);
 assert.equal((await upload('resume.exe',new Uint8Array([1,2,3]))).status,400);
 assert.equal((await upload('resume.pdf',new TextEncoder().encode('Not a PDF'))).status,400);
 assert.equal((await upload('empty.pdf',new Uint8Array())).status,400);
-assert.equal((await upload('resume.pdf',new Uint8Array(10*1024*1024+1))).status,413);
+assert.equal((await upload('resume.pdf',new Uint8Array(3*1024*1024+1))).status,413);
 const original=Buffer.from('%PDF-1.4\n% Resume fixture\n'+('Candidate experience and skills: React, recruitment, VCS.\n'.repeat(5000))+'%%EOF\n');
 assert.equal((await upload('resume.pdf',original,{origin:'https://example.com'})).status,403);
 r=await upload('Ankur résumé.pdf',original);assert.equal(r.status,200);const meta=await r.json();assert(meta.storedSize<meta.originalSize);
