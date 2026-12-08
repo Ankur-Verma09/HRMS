@@ -1,4 +1,10 @@
-import { sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, uniqueIndex } from 'drizzle-orm/sqlite-core';
+export const resumes = sqliteTable('resumes', {
+ candidateId:text('candidate_id').primaryKey().references(()=>records.id),
+ objectKey:text('object_key').notNull(),filename:text('filename').notNull(),mime:text('mime').notNull(),
+ originalSize:integer('original_size').notNull(),storedSize:integer('stored_size').notNull(),
+ encoding:text('encoding').notNull(),sha256:text('sha256').notNull(),updatedAt:text('updated_at').notNull(),
+});
 export const records = sqliteTable('records', {
  id: text('id').primaryKey(), kind: text('kind').notNull(), data: text('data').notNull(),
  createdAt: text('created_at').notNull(), updatedAt: text('updated_at').notNull(),

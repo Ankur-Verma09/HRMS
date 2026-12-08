@@ -5,8 +5,9 @@ export const dynamic = 'force-dynamic';
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export async function GET(){
  if(!await getChatGPTUser()) return json({error:'Please sign in to continue.'},401);
- const [r,a]=await Promise.all([env.DB!.prepare('SELECT * FROM records ORDER BY created_at DESC').all(),env.DB!.prepare('SELECT * FROM applications ORDER BY created_at DESC').all()]);
- return json({records:r.results.map((r:any)=>({...JSON.parse(r.data),id:r.id,kind:r.kind,createdAt:r.created_at,updatedAt:r.updated_at})),applications:a.results.map((r:any)=>({...JSON.parse(r.data),id:r.id,candidateId:r.candidate_id,jdId:r.jd_id,createdAt:r.created_at,updatedAt:r.updated_at}))});
+ const [r,a,files]=await Promise.all([env.DB!.prepare('SELECT * FROM records ORDER BY created_at DESC').all(),env.DB!.prepare('SELECT * FROM applications ORDER BY created_at DESC').all(),env.DB!.prepare('SELECT candidate_id,filename,original_size,stored_size,updated_at FROM resumes').all()]);
+ const resumes=new Map(files.results.map((f:any)=>[f.candidate_id,{filename:f.filename,originalSize:f.original_size,storedSize:f.stored_size,updatedAt:f.updated_at}]));
+ return json({records:r.results.map((r:any)=>({...JSON.parse(r.data),id:r.id,kind:r.kind,createdAt:r.created_at,updatedAt:r.updated_at,resume:resumes.get(r.id)||null})),applications:a.results.map((r:any)=>({...JSON.parse(r.data),id:r.id,candidateId:r.candidate_id,jdId:r.jd_id,createdAt:r.created_at,updatedAt:r.updated_at}))});
 }
 export async function POST(req:Request){
  if(!await getChatGPTUser()) return json({error:'Please sign in to continue.'},401);
