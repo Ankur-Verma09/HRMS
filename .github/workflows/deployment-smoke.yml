@@ -1,0 +1,27 @@
+name: Deployment smoke check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Check session and auth routes
+        run: node --experimental-vm-modules scripts/check-session.mjs
+      - name: Check deployed site
+        run: |
+          for attempt in $(seq 1 12); do
+            if node scripts/smoke-deployment.mjs https://people.vcs.org.in; then exit 0; fi
+            if [ "$attempt" -lt 12 ]; then sleep 30; fi
+          done
+          exit 1

@@ -5,8 +5,8 @@ export const metadata: Metadata = {
   title: "VCS People Hub",
   description: "Employees, partners and recruitment in one simple workspace.",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/vcs-icon.svg",
+    shortcut: "/vcs-icon.svg",
   },
 };
 

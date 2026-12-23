@@ -23,7 +23,20 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    return runWithConnectorBinding(binding, async () => {
+      const response = await handler.fetch(request, env, ctx);
+      const pathname = new URL(request.url).pathname;
+      if (!pathname.startsWith("/_next/static/") && !response.headers.get("cache-control")?.includes("no-store")) {
+        const headers = new Headers(response.headers);
+        headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+        return new Response(response.body, {
+          status: response.status,
+          statusText: response.statusText,
+          headers,
+        });
+      }
+      return response;
+    });
   },
 };
 

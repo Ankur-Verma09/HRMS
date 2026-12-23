@@ -1,0 +1,42 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "vcs-people",
+	"main": "./dist/server/index.js",
+	"compatibility_date": "2026-05-15",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"routes": [
+		{
+			"pattern": "people.vcs.org.in",
+			"custom_domain": true
+		}
+	],
+	"assets": {
+		"directory": "./dist/client",
+		"binding": "ASSETS"
+	},
+	"vars": {
+		"VCS_ORIGIN": "https://vcs.org.in",
+		"APP_ORIGIN": "https://people.vcs.org.in",
+		"VCS_CLIENT_ID": "vcs-people"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "my-app-db",
+			"database_id": "e3dfb6ae-c1c6-4429-87f7-9fe870669de1"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "BUCKET",
+			"bucket_name": "vcs-people-resumes"
+		},
+		{
+			"bucket_name": "vcs-people-resumes",
+			"binding": "vcs_people_resumes",
+			"remote": true
+		}
+	]
+}

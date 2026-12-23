@@ -15,6 +15,20 @@
       "when": 1796719566118,
       "tag": "0001_cooing_chronomancer",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796828320152,
+      "tag": "0002_amused_purple_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796893015428,
+      "tag": "0003_brave_mercury",
+      "breakpoints": true
     }
   ]
 }
